@@ -1,37 +1,27 @@
-// ===== Mi Primer Script Interactivo =====
+// Simulador de compras con presupuesto
+const presupuesto = parseFloat(prompt("Ingresá tu presupuesto disponible:"));
+let total = 0;
+let cantidadProductos = 0;
+let entrada = prompt("Ingresá el precio del producto (o escribí ESC para terminar):");
 
-// 1. Constante: valor que no cambia durante el programa
-const ANIO_ACTUAL = 2026;
+// Bucle: repite hasta que el usuario escriba ESC
+while (entrada !== "ESC") {
+  const precio = parseFloat(entrada);
 
-// 2. Captura de datos (prompt siempre devuelve strings)
-const nombre = prompt("¿Cómo te llamás?");
-const anioNacimientoTexto = prompt("¿En qué año naciste? (ej: 1995)");
-const alturaTexto = prompt("¿Cuánto medís en metros? (ej: 1.75)");
+  // Condicionales dentro del bucle
+  if (precio > 0 && total + precio <= presupuesto) {
+    total = total + precio;
+    cantidadProductos++;
+    console.log("Producto agregado. Total actual: $" + total);
+  } else if (precio > 0) {
+    console.log("No te alcanza el presupuesto para este producto.");
+  } else {
+    console.log("Precio inválido. Ingresá un número mayor a 0.");
+  }
 
-// 3. Conversión de tipos: de string a number
-const anioNacimiento = parseInt(anioNacimientoTexto);
-const altura = parseFloat(alturaTexto);
-
-// 4. Validación básica de los datos numéricos
-if (isNaN(anioNacimiento) || isNaN(altura)) {
-  console.log("Los datos ingresados no son válidos. Recargá la página e intentá de nuevo.");
-  alert("Los datos ingresados no son válidos. Recargá la página e intentá de nuevo.");
-} else {
-  // 5. Operaciones matemáticas (valores que no cambian, por eso const)
-  const edad = ANIO_ACTUAL - anioNacimiento;
-  const alturaEnCentimetros = altura * 100;
-  const anioDeLosCien = anioNacimiento + 100;
-
-  // 6. Concatenación de strings con let (el mensaje va cambiando)
-  let mensaje = "Hola, " + nombre + "! ";
-  mensaje += "Este año cumplís o cumpliste " + edad + " años. ";
-  mensaje += "Medís " + alturaEnCentimetros + " cm. ";
-  mensaje += "Llegarás a los 100 años en " + anioDeLosCien + ".";
-
-  // 7. Salida de datos
-  console.log("Nombre:", nombre);
-  console.log("Edad aproximada:", edad);
-  console.log("Altura en cm:", alturaEnCentimetros);
-  console.log(mensaje);
-  alert(mensaje);
+  entrada = prompt("Ingresá el precio del producto (o escribí ESC para terminar):");
 }
+
+// Resultado final
+console.log("Compraste " + cantidadProductos + " productos por $" + total + ". Te quedan $" + (presupuesto - total));
+alert("Compraste " + cantidadProductos + " productos por $" + total + ". Te quedan $" + (presupuesto - total));
